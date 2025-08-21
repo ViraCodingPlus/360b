@@ -1,0 +1,569 @@
+/* Advanced CSS for professional animations and effects */
+
+/* Smooth scrolling and base setup */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Hero section advanced animations */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+}
+
+.hero-pattern {
+  z-index: 10;
+  position: relative;
+}
+
+.hero-title {
+  background: linear-gradient(45deg, #ffffff, #e5e5e5, #ffffff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(255,255,255,0.1);
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-title span {
+  display: inline-block;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hero-bg {
+  will-change: transform;
+  filter: brightness(0.3) contrast(1.2);
+}
+
+.hero-subtitle {
+  text-shadow: 0 0 20px rgba(255,255,255,0.3);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+  to { text-shadow: 0 0 30px rgba(255,255,255,0.5), 0 0 40px rgba(255,255,255,0.3); }
+}
+
+/* Core Services section advanced effects */
+.service-highlight {
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.service-highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transition: left 1s;
+  z-index: 1;
+}
+
+.service-highlight:hover::before {
+  left: 100%;
+}
+
+.service-highlight:hover {
+  transform: translateY(-20px) scale(1.05);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+  border-color: rgba(74, 144, 226, 0.3);
+}
+
+.service-highlight .w-24 {
+  position: relative;
+  z-index: 2;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.service-highlight:hover .w-24 {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.service-highlight h3 {
+  position: relative;
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+.service-highlight p {
+  position: relative;
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+/* Stats section animations */
+.stat-item {
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.stat-item:hover {
+  transform: translateY(-10px);
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.stat-item .text-4xl {
+  background: linear-gradient(45deg, #4a90e2, #50c878);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.4s ease;
+}
+
+.stat-item:hover .text-4xl {
+  background: linear-gradient(45deg, #357abd, #3cb371);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* About section advanced animations */
+.about-section {
+  position: relative;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.about-text h2 {
+  background: linear-gradient(45deg, #ffffff, #4a90e2, #ffffff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: contrast(1.1) saturate(1.2);
+}
+
+.about-image:hover img {
+  transform: scale(1.05);
+  filter: contrast(1.2) saturate(1.3);
+}
+
+.about-image .text-right h3 {
+  background: linear-gradient(45deg, #4a90e2, #50c878);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Portfolio section advanced effects */
+.portfolio-section {
+  position: relative;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.portfolio-image {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.portfolio-image img {
+  transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: contrast(1.1) brightness(0.95);
+}
+
+.portfolio-image:hover img {
+  transform: scale(1.05);
+  filter: contrast(1.2) brightness(1.05);
+}
+
+.portfolio-image .bg-gradient-to-t {
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%, transparent 100%);
+}
+
+.portfolio-text h3 {
+  background: linear-gradient(45deg, #4a90e2, #50c878);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.portfolio-text .text-right h4 {
+  background: linear-gradient(45deg, #50c878, #4a90e2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Services section advanced animations */
+.service-column {
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  padding: 2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.service-column:hover {
+  transform: translateY(-8px);
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  border-color: rgba(74, 144, 226, 0.3);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.service-column h3 {
+  background: linear-gradient(45deg, #4a90e2, #50c878);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.4s ease;
+}
+
+.service-column:hover h3 {
+  background: linear-gradient(45deg, #357abd, #3cb371);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.service-column img {
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: contrast(1.1) saturate(1.1);
+}
+
+.service-column:hover img {
+  filter: contrast(1.2) saturate(1.2);
+}
+
+.services-title {
+  background: linear-gradient(45deg, #e5e5e5, #ffffff, #e5e5e5);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+/* Contact section advanced effects */
+.contact-section {
+  position: relative;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.contact-text h2 {
+  background: linear-gradient(45deg, #ffffff, #4a90e2, #50c878);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+.contact-info p {
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+
+.contact-info p:hover {
+  background: rgba(255,255,255,0.05);
+  transform: translateX(10px);
+}
+
+.contact-form input,
+.contact-form textarea {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  border-image: linear-gradient(45deg, #4a90e2, #50c878) 1;
+}
+
+.contact-form button {
+  background: linear-gradient(45deg, #4a90e2, #50c878, #4a90e2);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease-in-out infinite;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-form button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+.contact-form button:hover::before {
+  left: 100%;
+}
+
+.contact-form button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Enhanced button animations */
+button {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* Advanced hover effects for all interactive elements */
+.service-highlight,
+.about-image,
+.portfolio-image,
+.service-column {
+  cursor: pointer;
+}
+
+/* Floating animation for service highlights */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.service-highlight:nth-child(1) { animation: float 6s ease-in-out infinite; }
+.service-highlight:nth-child(2) { animation: float 6s ease-in-out infinite 1s; }
+.service-highlight:nth-child(3) { animation: float 6s ease-in-out infinite 2s; }
+.service-highlight:nth-child(4) { animation: float 6s ease-in-out infinite 3s; }
+
+/* Enhanced scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #4a90e2 0%, #50c878 100%);
+  border-radius: 6px;
+  border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #357abd 0%, #3cb371 100%);
+}
+
+/* Loading and reveal animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 1s ease-out forwards; }
+.animate-slide-in-left { animation: slideInLeft 1s ease-out forwards; }
+.animate-slide-in-right { animation: slideInRight 1s ease-out forwards; }
+.animate-scale-in { animation: scaleIn 1s ease-out forwards; }
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 4rem;
+  }
+  
+  .service-highlight {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+  }
+  
+  .service-column {
+    padding: 1.5rem;
+  }
+  
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    transform: translateY(-2px) scale(1.01);
+  }
+  
+  .stat-item {
+    padding: 1rem;
+  }
+}
+
+/* Performance optimizations */
+.hero-bg,
+.service-highlight img,
+.about-image img,
+.portfolio-image img,
+.service-column img {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Smooth transitions for all animated elements */
+* {
+  transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Advanced text effects */
+.text-gradient {
+  background: linear-gradient(45deg, #4a90e2, #50c878);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced focus states */
+input:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Success states */
+.success {
+  border-color: #50c878 !important;
+  box-shadow: 0 0 20px rgba(80, 200, 120, 0.3) !important;
+}
+
+/* Error states */
+.error {
+  border-color: #ff6b6b !important;
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.3) !important;
+}
+
+/* Icon animations for service highlights */
+.service-highlight .w-24 svg {
+  transition: all 0.4s ease;
+}
+
+.service-highlight:hover .w-24 svg {
+  animation: iconFloat 2s ease-in-out infinite;
+}
+
+/* Gradient backgrounds for sections */
+.bg-gradient-to-br {
+  background: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+
+/* Enhanced shadows and depth */
+.service-highlight,
+.stat-item,
+.service-column {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.service-highlight:hover,
+.stat-item:hover,
+.service-column:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
